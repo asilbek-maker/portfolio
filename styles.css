@@ -1014,6 +1014,58 @@ main:focus { outline: none; }
 
 .copy-status { min-height: 1.6em; margin-top: 10px; color: var(--red-ink); font-weight: 600; }
 
+/* React contact form (contact-form/src/ContactForm.jsx, built to js/contact-form.js) */
+.cf { margin-top: 40px; padding: clamp(18px, 3vw, 28px); border: var(--line) solid var(--ink); border-radius: var(--radius); background: var(--sheet); }
+.cf-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 1.35rem; font-weight: 750; }
+.cf-tag { padding: 2px 8px; border: 1px dashed var(--pencil); border-radius: 999px; color: var(--pencil); font: 500 .72rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.cf-field { display: grid; gap: 6px; align-content: start; }
+.cf-field.is-wide { grid-column: 1 / -1; }
+.cf-field label { color: var(--pencil); font: 600 .8rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.cf-req { color: var(--red-ink); }
+.cf-field input,
+.cf-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-bottom: var(--line) solid var(--ink);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.5 var(--font);
+    resize: vertical;
+}
+.cf-field input:focus-visible,
+.cf-field textarea:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.cf-field [aria-invalid="true"] { border-color: var(--red-ink); border-bottom-style: dashed; }
+.cf-count { justify-self: end; color: var(--pencil); font: .78rem var(--mono); }
+.cf-error { margin: 0; color: var(--red-ink); font-size: .9rem; font-weight: 600; }
+.cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 20px; }
+.cf-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border: var(--line) solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font: 650 .95rem var(--font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+}
+.cf-button:hover { background: var(--red-ink); border-color: var(--red-ink); color: #fff; }
+.cf-button.is-quiet { background: transparent; color: var(--ink); }
+.cf-button.is-quiet:hover { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.cf-note { color: var(--pencil); font-size: .85rem; }
+.cf-thanks { margin-top: 40px; padding: clamp(18px, 3vw, 28px); border: var(--line) solid var(--ink); border-left-width: 6px; border-left-color: var(--red); border-radius: var(--radius); background: var(--sheet); }
+.cf-thanks p { margin: 0 0 6px; color: var(--pencil); }
+.cf-thanks .cf-thanks-title { color: var(--ink); font-size: 1.35rem; font-weight: 750; }
+
+@media (max-width: 640px) {
+    .cf-grid { grid-template-columns: 1fr; }
+}
+
 /* The drafted BECK wordmark */
 .wordmark { margin: 48px 0 0; }
 .wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
